@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Smoothie Recipe 🍓🥭 — Ninja Blast Contest</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--mango:#FFB347;--berry:#8E44AD;--mint:#2ECC71;--sky:#5DADE2;--coral:#FF6B6B;--cream:#FFFDF7;--dark:#1B1B2F;--ninja:#2C3E50;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Space Grotesk',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#1B1B2F 0%,#2C3E50 40%,#34495E 70%,#5DADE2 100%);}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 80%,rgba(255,179,71,0.15),transparent 50%),radial-gradient(circle at 20% 30%,rgba(142,68,173,0.1),transparent 50%);}
+  .hero-emoji{position:relative;z-index:2;font-size:3.5rem;margin-bottom:1rem;animation:fadeIn .8s ease .2s both;filter:drop-shadow(0 4px 20px rgba(255,179,71,0.4));}
+  .hero-tag{position:relative;z-index:2;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:.4rem 1.3rem;font-size:.72rem;font-weight:600;color:white;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeIn .8s ease .4s both;}
+  .hero h1{position:relative;z-index:2;font-family:'Fredoka',sans-serif;font-size:clamp(2rem,7vw,4rem);font-weight:700;color:white;line-height:1.1;margin-bottom:.8rem;animation:slideUp .8s ease .5s both;}
+  .hero h1 .mango{color:var(--mango);}.hero h1 .berry{color:#C39BD3;}
+  .hero-sub{position:relative;z-index:2;font-size:.95rem;color:rgba(255,255,255,0.75);max-width:420px;line-height:1.6;margin:0 auto 2rem;animation:slideUp .8s ease .7s both;}
+  .product-showcase{position:relative;z-index:2;margin-bottom:1.5rem;animation:slideUp .8s ease .8s both;}
+  .blender-svg{filter:drop-shadow(0 20px 40px rgba(0,0,0,0.3));}
+  .scroll-cue{position:relative;z-index:2;color:rgba(255,255,255,0.5);font-size:.75rem;letter-spacing:1px;animation:fadeIn .8s ease 1.2s both,bounce 2s ease-in-out infinite 2.5s;}
+  .scroll-cue span{display:block;margin-top:.3rem;font-size:1.2rem;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  .section{position:relative;z-index:1;padding:4rem 1.5rem;}
+  .section-inner{max-width:700px;margin:0 auto;}
+  .recipe-section{background:white;}
+  .recipe-card{background:linear-gradient(135deg,#FFF8E7,#FFFDF7);border-radius:24px;padding:2.5rem 2rem;border:2px solid rgba(255,179,71,0.2);position:relative;overflow:hidden;}
+  .recipe-card::before{content:'🥤';position:absolute;top:-10px;right:10px;font-size:8rem;opacity:.06;}
+  .recipe-label{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--berry);margin-bottom:.8rem;}
+  .recipe-card h2{font-family:'Fredoka',sans-serif;font-size:1.6rem;color:var(--dark);margin-bottom:1.2rem;}
+  .emoji-recipe{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;font-size:2.2rem;padding:1.5rem;background:white;border-radius:16px;border:1px solid rgba(0,0,0,0.06);margin-bottom:1.5rem;}
+  .emoji-plus{font-size:1.2rem;color:var(--ninja);font-weight:700;}
+  .emoji-arrow{font-size:1.5rem;}
+  .recipe-body{font-size:.95rem;line-height:1.8;color:#5D6D7E;}
+  .recipe-body p{margin-bottom:1rem;}
+  .recipe-body .hl{font-weight:600;color:var(--berry);}
+  .ingredients-section{background:var(--cream);}
+  .ingredients-section h2{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--dark);text-align:center;margin-bottom:.3rem;}
+  .ing-sub{text-align:center;color:#7F8C8D;font-size:.85rem;margin-bottom:2rem;}
+  .ing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+  .ing-card{background:white;border-radius:16px;padding:1.2rem;text-align:center;border:1px solid rgba(0,0,0,0.04);transition:transform .3s ease,box-shadow .3s ease;overflow:hidden;}
+  .ing-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,0.06);}
+  .ing-img{width:100%;height:100px;object-fit:cover;border-radius:12px;margin-bottom:.6rem;}
+  .ing-card h3{font-family:'Fredoka',sans-serif;font-size:.95rem;color:var(--dark);margin-bottom:.2rem;}
+  .ing-card p{font-size:.78rem;color:#95A5A6;line-height:1.4;}
+  .ing-card .amount{display:inline-block;background:rgba(255,179,71,0.15);color:#E67E22;padding:.2rem .6rem;border-radius:20px;font-size:.7rem;font-weight:600;margin-top:.4rem;}
+  .product-section{background:white;}
+  .product-section h2{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--dark);text-align:center;margin-bottom:1rem;}
+  .product-detail{display:flex;flex-direction:column;align-items:center;gap:2rem;margin-bottom:2rem;}
+  .product-specs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%;}
+  .spec{background:linear-gradient(135deg,#F8F9FA,#FFF);border-radius:12px;padding:1rem;border:1px solid rgba(0,0,0,0.04);text-align:center;}
+  .spec-val{font-family:'Fredoka',sans-serif;font-size:1.3rem;font-weight:700;color:var(--sky);}
+  .spec-label{font-size:.7rem;color:#95A5A6;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-top:.2rem;}
+  .product-features{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+  .feat{background:linear-gradient(135deg,#F0F9FF,#FAFAFA);border-radius:14px;padding:1.2rem;border:1px solid rgba(93,173,226,0.15);text-align:center;transition:transform .3s ease;}
+  .feat:hover{transform:translateY(-3px);}
+  .feat-emoji{font-size:1.5rem;margin-bottom:.4rem;display:block;}
+  .feat h3{font-size:.82rem;font-weight:700;color:var(--ninja);margin-bottom:.2rem;}
+  .feat p{font-size:.72rem;color:#7F8C8D;line-height:1.4;}
+  .gallery-section{background:var(--cream);}
+  .gallery-section h2{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--dark);text-align:center;margin-bottom:.3rem;}
+  .gallery-sub{text-align:center;color:#7F8C8D;font-size:.85rem;margin-bottom:2rem;}
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+  .gallery-card{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:1;transition:transform .3s ease;background:#eee;}
+  .gallery-card:hover{transform:scale(1.03);}
+  .gallery-card img{width:100%;height:100%;object-fit:cover;}
+  .gallery-card .overlay{position:absolute;bottom:0;left:0;right:0;padding:.8rem;background:linear-gradient(transparent,rgba(0,0,0,0.7));color:white;}
+  .gallery-card .overlay h3{font-family:'Fredoka',sans-serif;font-size:.85rem;margin-bottom:.15rem;}
+  .gallery-card .overlay p{font-size:.7rem;opacity:.8;}
+  .others-section{background:white;}
+  .others-section h2{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--dark);text-align:center;margin-bottom:.3rem;}
+  .others-sub{text-align:center;color:#7F8C8D;font-size:.85rem;margin-bottom:2rem;}
+  .others-grid{display:flex;flex-direction:column;gap:1rem;}
+  .other-card{display:flex;align-items:center;gap:1rem;background:var(--cream);border-radius:14px;padding:1rem 1.2rem;border:1px solid rgba(0,0,0,0.04);transition:transform .3s ease;}
+  .other-card:hover{transform:translateX(5px);}
+  .other-emojis{font-size:1.5rem;min-width:60px;text-align:center;}
+  .other-info h3{font-size:.9rem;font-weight:600;color:var(--dark);margin-bottom:.15rem;}
+  .other-info p{font-size:.75rem;color:#95A5A6;line-height:1.4;}
+  .other-tag{margin-left:auto;background:rgba(46,204,113,0.1);color:var(--mint);padding:.2rem .6rem;border-radius:20px;font-size:.65rem;font-weight:700;white-space:nowrap;}
+  .cta{background:linear-gradient(160deg,#1B1B2F,#2C3E50 50%,var(--sky));text-align:center;padding:4rem 2rem;position:relative;overflow:hidden;}
+  .cta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(255,179,71,0.08),transparent 50%);}
+  .cta-emoji{position:relative;z-index:1;font-size:2.5rem;margin-bottom:1rem;}
+  .cta h2{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,4vw,2rem);color:white;position:relative;z-index:1;margin-bottom:.6rem;}
+  .cta p{color:rgba(255,255,255,0.7);position:relative;z-index:1;max-width:430px;margin:0 auto 1.5rem;line-height:1.7;font-size:.9rem;}
+  .cta-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+  .ctag{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);padding:.4rem 1rem;border-radius:50px;font-size:.78rem;font-weight:500;transition:all .3s ease;}
+  .ctag:hover{background:rgba(255,255,255,0.2);color:white;}
+  .footer{background:var(--dark);text-align:center;padding:1.2rem;font-size:.7rem;color:rgba(255,255,255,0.3);}
+  .reveal{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media(max-width:500px){.section{padding:3rem 1.2rem;}.ing-grid,.gallery-grid{grid-template-columns:1fr 1fr;gap:.7rem;}.emoji-recipe{font-size:1.8rem;padding:1rem;}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-emoji">🍹</div>
+  <div class="hero-tag">🎯 Ninja Kitchen India Contest</div>
+  <h1>My <span class="mango">Mango</span> <span class="berry">Berry</span><br>Smoothie Recipe</h1>
+  <p class="hero-sub">Tell us your smoothie recipe using emojis — and win a Ninja Blast!</p>
+  <div class="product-showcase">
+    <svg class="blender-svg" width="160" height="280" viewBox="0 0 160 280" fill="none">
+      <ellipse cx="80" cy="268" rx="45" ry="8" fill="#1a1a2e" opacity="0.3"/>
+      <rect x="45" y="230" width="70" height="40" rx="8" fill="#2C3E50"/>
+      <rect x="50" y="235" width="60" height="30" rx="6" fill="#34495E"/>
+      <circle cx="80" cy="250" r="8" fill="#1B1B2F" stroke="#5DADE2" stroke-width="1.5"/>
+      <text x="80" y="253" text-anchor="middle" fill="#5DADE2" font-size="8" font-weight="bold">⏻</text>
+      <rect x="65" y="237" width="30" height="10" rx="3" fill="#1B1B2F" stroke="#5DADE2" stroke-width="1"/>
+      <text x="80" y="244" text-anchor="middle" fill="#5DADE2" font-size="5" font-family="sans-serif">START</text>
+      <path d="M50 228 L55 80 Q55 70 65 70 L95 70 Q105 70 105 80 L110 228" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      <path d="M56 200 L58 120 Q58 115 63 115 L97 115 Q102 115 102 120 L104 200" fill="url(#sg)" opacity="0.85"/>
+      <line x1="58" y1="140" x2="66" y2="140" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+      <line x1="57" y1="160" x2="66" y2="160" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+      <line x1="56" y1="180" x2="66" y2="180" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+      <text x="69" y="142" fill="rgba(255,255,255,0.5)" font-size="5">14oz</text>
+      <text x="69" y="162" fill="rgba(255,255,255,0.5)" font-size="5">10oz</text>
+      <text x="69" y="182" fill="rgba(255,255,255,0.5)" font-size="5">6oz</text>
+      <rect x="48" y="65" width="64" height="12" rx="6" fill="#5D6D7E"/>
+      <rect x="55" y="58" width="50" height="10" rx="5" fill="#7F8C8D"/>
+      <path d="M72 58 Q75 48 80 48 Q85 48 88 58" fill="#7F8C8D"/>
+      <ellipse cx="80" cy="48" rx="6" ry="3" fill="#5D6D7E"/>
+      <path d="M48 68 Q38 68 38 58 Q38 48 48 48 L48 55" stroke="#7F8C8D" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="80" y="225" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10" font-weight="bold" font-family="sans-serif" letter-spacing="3">NINJA</text>
+      <circle cx="72" cy="150" r="4" fill="#E74C3C" opacity="0.6"/>
+      <circle cx="88" cy="165" r="3" fill="#F39C12" opacity="0.5"/>
+      <circle cx="78" cy="175" r="3.5" fill="#E74C3C" opacity="0.5"/>
+      <circle cx="92" cy="145" r="2.5" fill="#F39C12" opacity="0.6"/>
+      <defs><linearGradient id="sg" x1="80" y1="115" x2="80" y2="200" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F39C12"/><stop offset="40%" stop-color="#E67E22"/><stop offset="100%" stop-color="#FFB347"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="scroll-cue">See my recipe<span>↓</span></div>
+</section>
+
+<section class="section recipe-section">
+  <div class="section-inner">
+    <div class="recipe-card reveal">
+      <div class="recipe-label">My Emoji Recipe</div>
+      <h2>The Chennai Summer Survival Smoothie 🌴</h2>
+      <div class="emoji-recipe">
+        <span>🍓</span><span class="emoji-plus">+</span><span>🥭</span><span class="emoji-plus">+</span><span>🍌</span><span class="emoji-plus">+</span><span>🥛</span><span class="emoji-plus">+</span><span>🍯</span><span class="emoji-plus">+</span><span>🧊</span>
+        <span class="emoji-arrow">→</span><span>🥤</span><span>😋</span>
+      </div>
+      <div class="recipe-body">
+        <p>When Chennai hits <span class="hl">42°C</span> and your soul needs hydration — this is the blend that brings you back to life. Sweet strawberries meet ripe mango, banana adds creaminess, cold milk ties it together, a drizzle of honey, and crushed ice to make it frosty.</p>
+        <p>Throw it all into a <span class="hl">Ninja Blast</span>, hit start, and in seconds you've got a tropical escape in a cup. No kitchen counter needed — blend it anywhere. That's the Ninja way! 🥷</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ingredients-section">
+  <div class="section-inner">
+    <h2 class="reveal">The Ingredients Lineup</h2>
+    <p class="ing-sub reveal">Every hero in this smoothie</p>
+    <div class="ing-grid">
+      <div class="ing-card reveal">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&q=80" alt="Strawberries">
+        <h3>🍓 Strawberries</h3><p>Sweet, tangy, vitamin-C packed</p><span class="amount">5-6 pieces</span>
+      </div>
+      <div class="ing-card reveal">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=300&q=80" alt="Mango">
+        <h3>🥭 Mango</h3><p>King of fruits, king of smoothies</p><span class="amount">1 cup chopped</span>
+      </div>
+      <div class="ing-card reveal">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&q=80" alt="Bananas">
+        <h3>🍌 Banana</h3><p>Natural creaminess & sweetness</p><span class="amount">1 medium</span>
+      </div>
+      <div class="ing-card reveal">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300&q=80" alt="Milk">
+        <h3>🥛 Cold Milk</h3><p>The smooth in smoothie</p><span class="amount">200ml</span>
+      </div>
+      <div class="ing-card reveal">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=300&q=80" alt="Honey">
+        <h3>🍯 Honey</h3><p>Nature's sweetener</p><span class="amount">1 tbsp</span>
+      </div>
+      <div class="ing-card reveal">
+        <img class="ing-img" src="https://images.unsplash.com/photo-1536882240095-0379873feb4e?w=300&q=80" alt="Ice">
+        <h3>🧊 Ice</h3><p>Chennai demands it cold</p><span class="amount">4-5 cubes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section product-section">
+  <div class="section-inner">
+    <h2 class="reveal">Why I Need the Ninja Blast</h2>
+    <div class="product-detail reveal">
+      <svg width="200" height="340" viewBox="0 0 200 340" fill="none">
+        <ellipse cx="100" cy="325" rx="55" ry="10" fill="#E0E0E0"/>
+        <rect x="55" y="278" width="90" height="50" rx="10" fill="#2C3E50"/>
+        <rect x="62" y="285" width="76" height="36" rx="7" fill="#34495E"/>
+        <circle cx="100" cy="308" r="10" fill="#1B1B2F" stroke="#5DADE2" stroke-width="2"/>
+        <text x="100" y="312" text-anchor="middle" fill="#5DADE2" font-size="11" font-weight="bold">⏻</text>
+        <rect x="80" y="288" width="40" height="13" rx="4" fill="#1B1B2F" stroke="#5DADE2" stroke-width="1.2"/>
+        <text x="100" y="297" text-anchor="middle" fill="#5DADE2" font-size="7" font-family="sans-serif" font-weight="bold">START</text>
+        <path d="M60 275 L66 92 Q66 80 78 80 L122 80 Q134 80 134 92 L140 275" fill="#F5F5F5" stroke="#DDD" stroke-width="1.5"/>
+        <path d="M68 248 L71 140 Q71 132 80 132 L120 132 Q129 132 129 140 L132 248" fill="url(#sg2)" opacity="0.9"/>
+        <line x1="72" y1="160" x2="83" y2="160" stroke="#BBB" stroke-width="0.7"/>
+        <line x1="70" y1="190" x2="83" y2="190" stroke="#BBB" stroke-width="0.7"/>
+        <line x1="69" y1="220" x2="83" y2="220" stroke="#BBB" stroke-width="0.7"/>
+        <text x="86" y="163" fill="#999" font-size="6">14</text>
+        <text x="86" y="193" fill="#999" font-size="6">10</text>
+        <text x="86" y="223" fill="#999" font-size="6">6</text>
+        <text x="140" y="163" fill="#999" font-size="6">400ml</text>
+        <text x="140" y="193" fill="#999" font-size="6">300ml</text>
+        <text x="140" y="223" fill="#999" font-size="6">MIN</text>
+        <rect x="56" y="73" width="88" height="14" rx="7" fill="#7F8C8D"/>
+        <rect x="65" y="64" width="70" height="12" rx="6" fill="#95A5A6"/>
+        <path d="M88 64 Q93 50 100 50 Q107 50 112 64" fill="#95A5A6"/>
+        <ellipse cx="100" cy="50" rx="8" ry="4" fill="#7F8C8D"/>
+        <path d="M56 77 Q42 77 42 64 Q42 52 56 52 L56 60" stroke="#95A5A6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="100" y="272" text-anchor="middle" fill="#2C3E50" font-size="13" font-weight="bold" font-family="sans-serif" letter-spacing="4">NINJA</text>
+        <circle cx="88" cy="170" r="5" fill="#E74C3C" opacity="0.5"/>
+        <circle cx="112" cy="185" r="4" fill="#F39C12" opacity="0.5"/>
+        <circle cx="95" cy="200" r="4.5" fill="#E74C3C" opacity="0.4"/>
+        <circle cx="115" cy="165" r="3" fill="#F39C12" opacity="0.5"/>
+        <circle cx="105" cy="210" r="3.5" fill="#27AE60" opacity="0.3"/>
+        <defs><linearGradient id="sg2" x1="100" y1="132" x2="100" y2="248" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F1C40F"/><stop offset="50%" stop-color="#E67E22"/><stop offset="100%" stop-color="#FFB347"/></linearGradient></defs>
+      </svg>
+      <div class="product-specs">
+        <div class="spec"><div class="spec-val">18oz</div><div class="spec-label">Capacity</div></div>
+        <div class="spec"><div class="spec-val">USB-C</div><div class="spec-label">Rechargeable</div></div>
+        <div class="spec"><div class="spec-val">7.4V</div><div class="spec-label">Motor Power</div></div>
+        <div class="spec"><div class="spec-val">BPA Free</div><div class="spec-label">Food Safe</div></div>
+      </div>
+    </div>
+    <div class="product-features">
+      <div class="feat reveal"><span class="feat-emoji">🔋</span><h3>Cordless Power</h3><p>Blend anywhere — desk, gym, terrace</p></div>
+      <div class="feat reveal"><span class="feat-emoji">⚡</span><h3>BlastBlade™</h3><p>Crushes ice and frozen fruit like a ninja</p></div>
+      <div class="feat reveal"><span class="feat-emoji">🧳</span><h3>Grab & Go</h3><p>Sip lid + carry handle, no extra cups</p></div>
+      <div class="feat reveal"><span class="feat-emoji">🧽</span><h3>Self-Clean</h3><p>Water + soap + 30 sec blend = done</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery-section">
+  <div class="section-inner">
+    <h2 class="reveal">Smoothie Inspiration Gallery</h2>
+    <p class="gallery-sub reveal">What I'd blend every week with a Ninja Blast</p>
+    <div class="gallery-grid">
+      <div class="gallery-card reveal">
+        <img src="https://images.unsplash.com/photo-1638176066666-ffb2f013c7dd?w=400&q=80" alt="Berry smoothie">
+        <div class="overlay"><h3>Berry Bliss</h3><p>🫐🍇🥛🍯</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=400&q=80" alt="Tropical smoothie">
+        <div class="overlay"><h3>Tropical Gold</h3><p>🥭🍍🥥🧊</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=400&q=80" alt="Green smoothie">
+        <div class="overlay"><h3>Green Machine</h3><p>🥬🍏🍋🌿</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400&q=80" alt="Chocolate shake">
+        <div class="overlay"><h3>Choco Power</h3><p>🍌🥜🍫🥛</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section others-section">
+  <div class="section-inner">
+    <h2 class="reveal">Bonus Emoji Recipes</h2>
+    <p class="others-sub reveal">More blends I'd Ninja Blast every week</p>
+    <div class="others-grid">
+      <div class="other-card reveal"><div class="other-emojis">🫐🍇🥛</div><div class="other-info"><h3>Berry Grape Chill</h3><p>Blueberry + grapes + yogurt + ice</p></div><span class="other-tag">Antioxidant</span></div>
+      <div class="other-card reveal"><div class="other-emojis">🍌🥜🍫</div><div class="other-info"><h3>Choco Peanut Power</h3><p>Banana + peanut butter + cocoa + milk</p></div><span class="other-tag">Protein</span></div>
+      <div class="other-card reveal"><div class="other-emojis">🍍🥥🍋</div><div class="other-info"><h3>Tropical Sunset</h3><p>Pineapple + coconut milk + lime + honey</p></div><span class="other-tag">Refreshing</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-emoji">🥷🍹</div>
+  <h2>Blend It Like a Ninja!</h2>
+  <p>From Chennai summers to everyday wellness — the Ninja Blast is the smoothie companion I've been dreaming of. Pick me, @ninjakitchenin!</p>
+  <div class="cta-tags">
+    <span class="ctag">@ninjakitchenin</span>
+    <span class="ctag">#ContestAlert</span>
+    <span class="ctag">#NinjaKitchenIndia</span>
+    <span class="ctag">#NinjaBlast</span>
+    <span class="ctag">#NinjaKitchen</span>
+    <span class="ctag">#Contest</span>
+  </div>
+</section>
+
+<footer class="footer">Made with 🍓 for the Ninja Kitchen India Giveaway</footer>
+
+<script>
+const r=document.querySelectorAll('.reveal');
+const o=new IntersectionObserver(e=>{e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add('visible'),i*80);o.unobserve(el.target);}});},{threshold:.12});
+r.forEach(el=>o.observe(el));
+</script>
+</body>
+</html>
